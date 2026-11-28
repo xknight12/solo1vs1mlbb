@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Ký Giải Solo 1v1 MLBB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --card-bg: #111827;
+      --input-bg: #1f2937;
+      --border-color: #374151;
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --accent-blue: #38bdf8;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.12), transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 30px 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-blue);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    /* Nút xem luật chơi */
+    .btn-rules {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-rules:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .btn-rules:active {
+      transform: scale(0.99);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .id-row {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e5e7eb;
+    }
+
+    label span {
+      color: var(--danger);
+    }
+
+    input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+    }
+
+    input::placeholder {
+      color: #6b7280;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: -6px;
+      margin-bottom: 18px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #000;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      text-align: center;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .status-box.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--success);
+      color: #6ee7b7;
+    }
+
+    .status-box.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+    }
+
+    /* Hộp thoại (Modal) hiển thị Luật Chơi */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 15, 0.8);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px 22px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-header h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-close-icon {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .btn-close-icon:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .rules-list li {
+      position: relative;
+      padding: 12px 14px 12px 34px;
+      background: rgba(31, 41, 55, 0.65);
+      border: 1px solid rgba(55, 65, 81, 0.7);
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #e5e7eb;
+    }
+
+    .rules-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 13px;
+      top: 12px;
+      color: var(--primary);
+      font-size: 13px;
+    }
+
+    .highlight {
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .ban-tag {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+
+    .btn-modal-confirm {
+      width: 100%;
+      padding: 12px;
+      background: var(--input-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-modal-confirm:hover {
+      background: #283548;
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 420px) {
+      .id-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="badge">Mobile Legends: Bang Bang</div>
+      <h1>ĐĂNG KÝ SOLO 1V1 MLBB</h1>
+      <p>Nhập đúng thông tin tài khoản trong game để BTC tạo phòng đấu.</p>
+      <!-- Nút mở hộp thoại luật chơi -->
+      <button type="button" class="btn-rules" id="openRulesBtn">
+        📜 Nhấp vào đây để biết luật chơi
+      </button>
+    </div>
+
+    <form id="mlbbSoloForm">
+      <div class="form-group">
+        <label for="ign">Tên In-game (IGN) <span>*</span></label>
+        <input type="text" id="ign" name="ign" placeholder="VD: Aura" required>
+      </div>
+
+      <div class="id-row">
+        <div class="form-group">
+          <label for="userId">ID Tài khoản <span>*</span></label>
+          <input type="text" id="userId" name="userId" inputmode="numeric" pattern="[0-9]+" placeholder="VD: 123456789" required>
+        </div>
+
+        <div class="form-group">
+          <label for="serverId">Server ID <span>*</span></label>
+          <input type="text" id="serverId" name="serverId" inputmode="numeric" pattern="[0-9]+" placeholder="VD: 2614" required>
+        </div>
+      </div>
+
+      <div class="hint">💡 Xem ID và Server (4–5 số trong ngoặc) tại trang Hồ sơ cá nhân MLBB.</div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">XÁC NHẬN ĐĂNG KÝ</button>
+      <div id="statusBox" class="status-box"></div>
+    </form>
+  </div>
+
+  <!-- Modal hiển thị Luật Chơi -->
+  <div class="modal-overlay" id="rulesModal" aria-hidden="true" role="dialog" aria-labelledby="rulesTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="rulesTitle">📜 LUẬT CHƠI GIẢI SOLO 1V1</h2>
+        <button type="button" class="btn-close-icon" id="closeRulesIcon" aria-label="Đóng">&times;</button>
+      </div>
+      <ul class="rules-list">
+        <li>
+          Mỗi trận đấu đánh theo thể thức <span class="highlight">BO3</span>, riêng chung kết nhánh thua và nhánh thắng là <span class="highlight">BO5</span>.
+        </li>
+        <li>
+          Mỗi trận đấu sẽ được BTC quay <span class="highlight">random 1 tướng ngẫu nhiên</span>. Tướng đã được chọn trong trận đấu sẽ không được quay random lại trong trận đấu đó.
+        </li>
+        <li>
+          Các tướng được quay random có role chính: <span class="highlight">Xạ thủ, Sát thủ, Đấu sĩ, Pháp sư</span>. Tướng bị cấm vĩnh viễn: <span class="ban-tag">Natalia</span>.
+        </li>
+      </ul>
+      <button type="button" class="btn-modal-confirm" id="closeRulesBtn">Đã hiểu luật chơi</button>
+    </div>
+  </div>
+
+  <script>
+    // Dán URL Google Apps Script Web App của bạn vào đây để lưu vào Google Sheets
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxA373IjrOVVSq34IWXberNKawNaCQcJNzIHq46PSUJ2yMQxWXdjDCuyQJ7vd2ym7oyAw/exec";
+
+    const form = document.getElementById('mlbbSoloForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusBox = document.getElementById('statusBox');
+
+    // Xử lý mở / đóng hộp thoại Luật Chơi
+    const openRulesBtn = document.getElementById('openRulesBtn');
+    const rulesModal = document.getElementById('rulesModal');
+    const closeRulesIcon = document.getElementById('closeRulesIcon');
+    const closeRulesBtn = document.getElementById('closeRulesBtn');
+
+    function openRulesModal() {
+      rulesModal.classList.add('active');
+      rulesModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeRulesModal() {
+      rulesModal.classList.remove('active');
+      rulesModal.setAttribute('aria-hidden', 'true');
+    }
+
+    openRulesBtn.addEventListener('click', openRulesModal);
+    closeRulesIcon.addEventListener('click', closeRulesModal);
+    closeRulesBtn.addEventListener('click', closeRulesModal);
+
+    // Đóng khi nhấp ra vùng tối bên ngoài hộp thoại
+    rulesModal.addEventListener('click', (e) => {
+      if (e.target === rulesModal) {
+        closeRulesModal();
+      }
+    });
+
+    // Đóng khi nhấn phím Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && rulesModal.classList.contains('active')) {
+        closeRulesModal();
+      }
+    });
+
+    // Hiển thị thông báo trạng thái gửi form
+    function showStatus(type, text) {
+      statusBox.className = "status-box " + type;
+      statusBox.textContent = text;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "ĐANG GỬI...";
+      statusBox.className = "status-box";
+
+      const ign = document.getElementById('ign').value.trim();
+      const userId = document.getElementById('userId').value.trim();
+      const serverId = document.getElementById('serverId').value.trim();
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ign, userId, serverId })
+        });
+        const result = await res.json();
+
+        if (result.status === "success") {
+          showStatus("success", `✅ Đăng ký thành công!\n${ign} — ID: ${userId} (${serverId})`);
+          form.reset();
+        } else if (result.status === "duplicate") {
+          showStatus("error", "⚠️ " + result.message);
+        } else {
+          showStatus("error", "❌ " + (result.message || "Gửi thất bại, vui lòng thử lại!"));
+        }
+      } catch (err) {
+        showStatus("error", "❌ Không kết nối được máy chủ, vui lòng thử lại!");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "XÁC NHẬN ĐĂNG KÝ";
+      }
+    });
+  </script>
+</body>
+</html>
